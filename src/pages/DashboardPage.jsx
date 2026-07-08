@@ -5,9 +5,11 @@ import {
 } from 'recharts';
 import { TrendingUp, TrendingDown, DollarSign, ShoppingCart, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import apiClient from '../api/client';
+import { useAuth } from '../context/AuthContext';
 import { formatCurrency, formatDateShort, percentChange } from '../utils/formatters';
 
 export default function DashboardPage() {
+  const { user } = useAuth();
   const [dashboard, setDashboard] = useState(null);
   const [recentExpenses, setRecentExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -69,7 +71,7 @@ export default function DashboardPage() {
       <div className="kpi-grid">
         <div className="glass-card kpi-card stagger-enter">
           <div className="kpi-label">Gasto del Mes</div>
-          <div className="kpi-value">{formatCurrency(dashboard.totalSpentThisMonth)}</div>
+          <div className="kpi-value">{formatCurrency(dashboard.totalSpentThisMonth, user?.currency)}</div>
           {change !== null && (
             <span className={`kpi-change ${change <= 0 ? 'positive' : 'negative'}`}>
               {change <= 0 ? <ArrowDownRight size={12} /> : <ArrowUpRight size={12} />}
@@ -80,7 +82,7 @@ export default function DashboardPage() {
 
         <div className="glass-card kpi-card stagger-enter">
           <div className="kpi-label">Mes Anterior</div>
-          <div className="kpi-value">{formatCurrency(dashboard.totalSpentLastMonth)}</div>
+          <div className="kpi-value">{formatCurrency(dashboard.totalSpentLastMonth, user?.currency)}</div>
         </div>
 
         <div className="glass-card kpi-card stagger-enter">
@@ -90,7 +92,7 @@ export default function DashboardPage() {
 
         <div className="glass-card kpi-card stagger-enter">
           <div className="kpi-label">Promedio Diario</div>
-          <div className="kpi-value">{formatCurrency(dashboard.dailyAverage)}</div>
+          <div className="kpi-value">{formatCurrency(dashboard.dailyAverage, user?.currency)}</div>
         </div>
       </div>
 
@@ -129,7 +131,7 @@ export default function DashboardPage() {
                   color: 'var(--text-primary)',
                   fontSize: '13px',
                 }}
-                formatter={(value) => [formatCurrency(value), 'Gasto']}
+                formatter={(value) => [formatCurrency(value, user?.currency), 'Gasto']}
                 labelFormatter={formatDateShort}
               />
               <Area
@@ -175,7 +177,7 @@ export default function DashboardPage() {
                       color: 'var(--text-primary)',
                       fontSize: '13px',
                     }}
-                    formatter={(value) => [formatCurrency(value), '']}
+                    formatter={(value) => [formatCurrency(value, user?.currency), '']}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -183,7 +185,7 @@ export default function DashboardPage() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' }}>
                 {dashboard.categoryBreakdown.map((cat, i) => (
                   <span key={cat.name} className="category-badge" style={{ borderColor: cat.color || PIE_COLORS[i % PIE_COLORS.length] }}>
-                    {cat.icon} {cat.name} — {formatCurrency(cat.amount)}
+                    {cat.icon} {cat.name} — {formatCurrency(cat.amount, user?.currency)}
                   </span>
                 ))}
               </div>
@@ -215,7 +217,7 @@ export default function DashboardPage() {
                     <span>{formatDateShort(exp.expenseDate)}</span>
                   </div>
                 </div>
-                <div className="expense-amount">-{formatCurrency(exp.amount)}</div>
+                <div className="expense-amount">-{formatCurrency(exp.amount, user?.currency)}</div>
               </div>
             ))}
           </div>

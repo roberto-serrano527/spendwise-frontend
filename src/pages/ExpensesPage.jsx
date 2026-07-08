@@ -1,9 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Trash2, Search, Filter, Receipt } from 'lucide-react';
 import apiClient from '../api/client';
+import { useAuth } from '../context/AuthContext';
 import { formatCurrency, formatDate } from '../utils/formatters';
 
 export default function ExpensesPage() {
+  const { user } = useAuth();
   const [expenses, setExpenses] = useState([]);
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
@@ -119,7 +121,7 @@ export default function ExpensesPage() {
                     )}
                   </div>
                 </div>
-                <div className="expense-amount">-{formatCurrency(exp.amount)}</div>
+                <div className="expense-amount">-{formatCurrency(exp.amount, user?.currency)}</div>
                 <button
                   className="btn btn-icon btn-danger"
                   onClick={() => handleDelete(exp.id)}

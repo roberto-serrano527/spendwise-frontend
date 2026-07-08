@@ -13,6 +13,7 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const ExpensesPage = lazy(() => import('./pages/ExpensesPage'));
 const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const CardsPage = lazy(() => import('./pages/CardsPage'));
 
 function LoadingFallback() {
   return (
@@ -106,6 +107,19 @@ function AppRoutes() {
                 <AppLayout />
                 <main className="main-content">
                   <SettingsPage />
+                </main>
+              </div>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cards"
+          element={
+            <ProtectedRoute>
+              <div className="app-layout">
+                <AppLayout />
+                <main className="main-content">
+                  <CardsPage />
                 </main>
               </div>
             </ProtectedRoute>
