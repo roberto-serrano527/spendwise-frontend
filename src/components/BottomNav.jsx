@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Home, BarChart3, Tag, Settings, Plus } from 'lucide-react';
+import { Home, BarChart3, Tag, Settings, Plus, CreditCard } from 'lucide-react';
 
 export default function BottomNav({ onAddExpense }) {
   return (
@@ -18,6 +18,10 @@ export default function BottomNav({ onAddExpense }) {
       <NavLink to="/categories" className={({ isActive }) => (isActive ? 'active' : '')}>
         <Tag size={22} />
         <span>Categorías</span>
+      </NavLink>
+      <NavLink to="/cards" className={({ isActive }) => (isActive ? 'active' : '')}>
+        <CreditCard size={22} />
+        <span>Tarjetas</span>
       </NavLink>
       <NavLink to="/settings" className={({ isActive }) => (isActive ? 'active' : '')}>
         <Settings size={22} />

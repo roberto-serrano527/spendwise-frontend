@@ -25,7 +25,7 @@ export default function Sidebar() {
           <Tag size={20} />
           Categorías
         </NavLink>
-        <NavLink to="/credit-cards" className={({ isActive }) => (isActive ? 'active' : '')}>
+        <NavLink to="/cards" className={({ isActive }) => (isActive ? 'active' : '')}>
           <CreditCard size={20} />
           Tarjetas
         </NavLink>

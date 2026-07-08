@@ -4,10 +4,12 @@ import { useAuth } from '../context/AuthContext';
 import apiClient from '../api/client';
 
 export default function SettingsPage() {
-  const { user, logout } = useAuth();
+  const { user, logout, updateUser } = useAuth();
   const [linkCode, setLinkCode] = useState('');
   const [linkStatus, setLinkStatus] = useState('');
   const [linking, setLinking] = useState(false);
+  const [currency, setCurrency] = useState(user?.currency || 'MXN');
+  const [updatingCurrency, setUpdatingCurrency] = useState(false);
 
   const handleLinkTelegram = async () => {
     if (!linkCode.trim()) return;
@@ -22,6 +24,19 @@ export default function SettingsPage() {
       setLinkStatus(err.response?.data?.message || 'Error al vincular. Verifica el código.');
     } finally {
       setLinking(false);
+    }
+  };
+
+  const handleUpdateCurrency = async () => {
+    if (currency === user?.currency) return;
+    setUpdatingCurrency(true);
+    try {
+      await apiClient.put('/users/currency', { currency });
+      updateUser({ currency });
+    } catch (err) {
+      alert(err.response?.data?.message || 'Error al actualizar la moneda');
+    } finally {
+      setUpdatingCurrency(false);
     }
   };
 
@@ -44,9 +59,32 @@ export default function SettingsPage() {
           </div>
           <div className="settings-item" style={{ borderTop: '1px solid var(--border-subtle)' }}>
             <Globe size={20} style={{ color: 'var(--accent-secondary)', flexShrink: 0 }} />
-            <div className="settings-item-info">
+            <div className="settings-item-info" style={{ width: '100%' }}>
               <h3>Moneda</h3>
-              <p>{user?.currency || 'USD'}</p>
+              <div style={{ display: 'flex', gap: 'var(--space-sm)', marginTop: 'var(--space-xs)' }}>
+                <select 
+                  className="input" 
+                  value={currency} 
+                  onChange={(e) => setCurrency(e.target.value)}
+                  style={{ flex: 1 }}
+                >
+                  <option value="MXN">MXN - Peso Mexicano</option>
+                  <option value="USD">USD - Dólar Estadounidense</option>
+                  <option value="EUR">EUR - Euro</option>
+                  <option value="COP">COP - Peso Colombiano</option>
+                  <option value="ARS">ARS - Peso Argentino</option>
+                  <option value="PEN">PEN - Sol Peruano</option>
+                </select>
+                {currency !== user?.currency && (
+                  <button 
+                    className="btn btn-primary" 
+                    onClick={handleUpdateCurrency}
+                    disabled={updatingCurrency}
+                  >
+                    {updatingCurrency ? '...' : 'Guardar'}
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
